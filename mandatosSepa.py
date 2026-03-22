@@ -57,7 +57,7 @@ def leer_excel(ubicacion_archivo=None, mes=None):
     if 'Recibo' in df.columns:
         print(f"Filas con valor en 'Recibo': {df['Recibo'].notna().sum()}")
         df = df[df['Recibo'].notna()]        
-        df = df[['NombreTitular', 'Apellido1Titular', 'Apellido2Titular', 'NIF titular cuenta', 'Dirección', 'Municipio', 'Codigo Postal', 'Cuenta', 'Recibo', 'Fecha Mandato']]
+        df = df[['NombreTitular', 'Apellido1Titular', 'Apellido2Titular', 'NIF titular cuenta', 'Dirección', 'Municipio', 'Codigo Postal', 'Cuenta', 'Recibo', 'Fecha Mandato', 'Concepto']]
         df['Fecha Mandato'] = df['Fecha Mandato'].fillna(pd.Timestamp.today().normalize())
         df = df.reset_index(drop=True)
         
@@ -124,7 +124,7 @@ def generar_mandato_sepa(df, mes="Enero"):
             "collection_date": fecha_cobro.date(),
             "mandate_id": str(row['NIF titular cuenta']),
             "mandate_date": pd.to_datetime(row['Fecha Mandato']).date(),
-            "description": f"CUOTA {mes.upper()} 2026",
+            "description": str(row['Concepto']),
             "endtoend_id": str(row['NIF titular cuenta']),
             "address": {
                 "lines": [
